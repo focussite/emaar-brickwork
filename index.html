@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emaar Brick Work — Quality Brickwork &amp; Construction</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{overflow-x:hidden;font-family:'Barlow',sans-serif;margin:0;background:#fff;color:#111}
+img{max-width:100%;display:block}
+a{text-decoration:none}
+:root{
+  --red:#C0392B;--red-dark:#A93226;--red-light:#E74C3C;
+  --navy:#384C66;--black:#111111;--dark:#1A1A1A;
+  --white:#fff;--light:#F5F5F5;--muted:#777;
+  --bd:#2A2A2A;--bl:#DDD
+}
+.container{max-width:1240px;margin:0 auto;padding:0 36px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .6s ease,transform .6s ease}
+.reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity .6s ease,transform .6s ease}
+.reveal-right.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal,.reveal-left,.reveal-right{opacity:1;transform:none;transition:none}}
+
+/* HAZARD */
+.hazard{height:7px;background:repeating-linear-gradient(45deg,var(--red) 0,var(--red) 10px,var(--black) 10px,var(--black) 20px)}
+
+/* EYEBROW */
+.eyebrow{display:inline-block;background:var(--red);color:#fff;font-family:'Barlow',sans-serif;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.2em;padding:6px 16px;border-radius:0;margin-bottom:18px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:stretch;border-radius:0;overflow:hidden;font-family:'Barlow',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;border:none;cursor:pointer}
+.bt{display:flex;align-items:center;padding:14px 24px;transition:background .2s}
+.ba{display:flex;align-items:center;justify-content:center;min-width:44px;font-size:16px;transition:background .2s}
+.btn-red .bt{background:var(--red);color:#fff}
+.btn-red .ba{background:#000;color:#fff}
+.btn-red:hover .bt{background:var(--red-dark)}
+.btn-outline{border:2px solid rgba(255,255,255,.45)}
+.btn-outline .bt{background:transparent;color:#fff;padding:12px 22px}
+.btn-outline .ba{background:rgba(255,255,255,.2);color:#fff;min-width:42px}
+.btn-outline:hover .bt{background:rgba(255,255,255,.1)}
+.btn-white .bt{background:#fff;color:#000}
+.btn-white .ba{background:#000;color:#fff}
+.btn-white:hover .bt{background:#f0f0f0}
+.btn-black .bt{background:#000;color:#fff}
+.btn-black .ba{background:var(--red);color:#fff}
+.btn-black:hover .bt{background:#222}
+
+/* NAV */
+nav{background:#fff;border-bottom:1px solid #E5E5E5;position:sticky;top:0;z-index:9999;width:100%;transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 2px 24px rgba(0,0,0,.12)}
+.nav-inner{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:80px;padding:0 40px;gap:24px}
+.logo-wrap{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#fff;padding:3px;overflow:hidden;flex-shrink:0;box-shadow:0 0 0 2px #E5E5E5}
+.logo-wrap img{width:100%;height:100%;object-fit:contain}
+.nav-left-links{display:flex;gap:32px;list-style:none;align-items:center;justify-content:flex-end}
+.nav-right-group{display:flex;align-items:center;justify-content:flex-start}
+.nav-right-links{display:flex;gap:32px;list-style:none;align-items:center}
+.nav-left-links a,.nav-right-links a{color:#111111;font-family:'Barlow',sans-serif;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.08em;transition:color .2s}
+.nav-left-links a:hover,.nav-right-links a:hover{color:var(--red)}
+.nav-cta{position:absolute;right:40px;top:50%;transform:translateY(-50%);background:var(--red);color:#fff;font-family:'Barlow',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;padding:18px 32px;border-radius:0;border:none;cursor:pointer;letter-spacing:.06em;transition:background .2s;text-decoration:none;display:flex;align-items:center;white-space:nowrap}
+.nav-cta:hover{background:var(--red-dark)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;top:0;left:0;width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr;z-index:0}
+.hero-bg-left{background-image:url('public/9543838864.jpg');background-size:cover;background-position:center}
+.hero-bg-right{background-image:url('public/976846587464868846846.jpg');background-size:cover;background-position:center}
+.hero-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to right,rgba(0,0,0,.88) 0%,rgba(0,0,0,.72) 50%,rgba(0,0,0,.50) 100%);z-index:1}
+.hero-container{width:100%;max-width:1240px;margin:0 auto;padding:100px 36px 80px;position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:55fr 45fr;gap:48px;align-items:start}
+.hero-h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(40px,6vw,76px);text-transform:uppercase;color:#fff;line-height:1.05;margin-bottom:20px}
+.hero-body{font-size:17px;color:rgba(255,255,255,.75);max-width:520px;line-height:1.8;margin-bottom:32px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-bars{position:absolute;right:15%;top:50%;transform:translateY(-50%);display:flex;gap:8px;pointer-events:none;z-index:2}
+.hero-bar{width:4px;height:56px;background:rgba(255,255,255,.18)}
+.scroll-chev{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);animation:bounce 2s infinite;display:flex;z-index:2}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
+
+/* HERO FORM */
+.hero-form-card{background:rgba(255,255,255,.96);padding:36px;border-top:4px solid var(--red)}
+.hf-heading{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:var(--navy);text-transform:uppercase;letter-spacing:.12em;margin-bottom:20px}
+.hf-field{background:#F5F5F5;border:1px solid #DDD;padding:12px 14px;border-radius:0;width:100%;font-family:'Barlow',sans-serif;font-size:14px;color:#111;margin-bottom:10px;display:block;outline:none;transition:border-color .2s}
+.hf-field:focus{border-color:var(--red)}
+textarea.hf-field{height:80px;resize:vertical}
+.hf-submit{width:100%;background:var(--red);color:#fff;font-family:'Barlow',sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;padding:14px;border:none;border-radius:0;cursor:pointer;transition:background .2s}
+.hf-submit:hover{background:var(--red-dark)}
+
+/* FEATURES */
+.features-section{background:var(--dark);padding:64px 0}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.feat-card{background:var(--dark);padding:44px 32px;text-align:center;border-right:1px solid var(--bd);transition:background .25s,border-top .25s;border-top:3px solid transparent}
+.feat-card:last-child{border-right:none}
+.feat-card:hover{background:#222;border-top-color:var(--red)}
+.feat-icon{width:58px;height:58px;background:var(--red);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.feat-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:#fff;text-transform:uppercase;margin-top:22px;margin-bottom:10px}
+.feat-body{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* ABOUT */
+.about-section{background:#fff;padding:100px 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(36px,4.5vw,60px);text-transform:uppercase;color:var(--navy);line-height:1.1;margin-bottom:0}
+.about-rule{width:48px;height:3px;background:var(--red);margin:16px 0 20px}
+.about-body{font-size:17px;color:var(--muted);line-height:1.85;max-width:480px;margin-bottom:8px}
+.check-items{list-style:none;margin:24px 0 20px;display:flex;flex-direction:column;gap:14px}
+.check-item{display:flex;align-items:center;gap:14px}
+.check-circle{width:24px;height:24px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-weight:700;font-size:13px}
+.check-text{font-weight:600;font-size:14px;color:var(--navy)}
+.about-img-wrap{position:relative}
+.about-photo{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.about-badge{position:absolute;bottom:0;left:0;background:var(--red);padding:20px 28px}
+.badge-num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:42px;color:#fff;line-height:1}
+.badge-sub{font-size:13px;color:rgba(255,255,255,.8);margin-top:4px}
+
+/* STATS */
+.stats-strip{background:var(--black);padding:64px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat-item{padding:24px;text-align:center;border-right:1px solid var(--bd)}
+.stat-item:last-child{border-right:none}
+.stat-above{font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+.stat-line{width:32px;height:3px;background:var(--red);margin:10px auto}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(42px,5vw,68px);color:#fff;line-height:1}
+.stat-below{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:6px}
+
+/* SERVICES */
+.services-section{background:var(--light);padding:100px 0}
+.sec-header{text-align:center;margin-bottom:48px}
+.sec-h2{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(28px,4vw,52px);text-transform:uppercase;color:var(--navy);line-height:1.1;margin-bottom:12px}
+.sec-sub{font-size:15px;color:var(--muted);max-width:560px;margin:0 auto}
+.tabs-nav{display:flex;border-bottom:2px solid var(--bl);margin-bottom:40px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.tabs-nav::-webkit-scrollbar{display:none}
+.tab-btn{padding:18px 32px;font-family:'Barlow',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;border:none;border-radius:0;background:#fff;color:var(--black);cursor:pointer;transition:background .2s,color .2s;border-top:3px solid transparent;flex-shrink:0}
+.tab-btn:hover{color:var(--red)}
+.tab-btn.active{background:var(--black);color:#fff;border-top-color:var(--red)}
+.tab-panel{display:none}
+.tab-panel.active{display:grid;grid-template-columns:45fr 55fr}
+.tab-photo{height:420px;object-fit:cover;width:100%;display:block}
+.tab-content{background:#fff;padding:52px 44px}
+.tab-h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;text-transform:uppercase;color:var(--navy);border-left:4px solid var(--red);padding-left:16px;margin-bottom:20px;line-height:1.2}
+.tab-body{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:20px}
+.tab-bullets{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;list-style:none;margin-bottom:28px}
+.tab-bullets li{font-weight:500;font-size:14px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.tab-bullets li::before{content:'▸';color:var(--red);flex-shrink:0}
+
+/* VALUES */
+.values-section{background:#fff;padding:100px 0}
+.values-header{display:grid;grid-template-columns:45fr 55fr;gap:48px;margin-bottom:48px;align-items:start}
+.values-h2{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(28px,4vw,52px);text-transform:uppercase;color:var(--navy);line-height:1.1}
+.values-body{font-size:15px;color:var(--muted);line-height:1.8;padding-top:8px}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#ddd}
+.val-box{background:var(--red);padding:26px 30px;display:flex;align-items:flex-start;gap:16px;transition:background .2s;cursor:default}
+.val-box:hover{background:var(--red-dark)}
+.val-check{width:30px;height:30px;border-radius:50%;background:var(--black);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-weight:700;font-size:14px}
+.val-text{font-weight:600;font-size:14px;color:#fff;line-height:1.6}
+
+/* PROJECTS */
+.projects-section{background:#fff;padding:100px 0}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gal-item{position:relative;overflow:hidden;aspect-ratio:4/3;cursor:pointer}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;display:block}
+.gal-item:hover img{transform:scale(1.06)}
+.gal-overlay{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.85));opacity:0;transition:opacity .3s;display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
+.gal-item:hover .gal-overlay{opacity:1}
+.gal-label{font-weight:700;font-size:14px;color:#fff;text-transform:uppercase;letter-spacing:.05em}
+.gal-tag{display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:600;text-transform:uppercase;padding:3px 8px;margin-top:4px;letter-spacing:.1em}
+.gallery-controls{text-align:center;margin-top:24px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn-load-more,.btn-show-less{font-family:'Barlow',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:14px 36px;border:none;border-radius:0;cursor:pointer;transition:background .2s}
+.btn-load-more{background:var(--red);color:#fff}
+.btn-load-more:hover{background:var(--red-dark)}
+.btn-show-less{background:#444;color:#fff}
+.btn-show-less:hover{background:#333}
+
+/* FULL-BLEED */
+.fb-section{min-height:440px;position:relative;background-image:linear-gradient(rgba(0,0,0,.70),rgba(0,0,0,.70)),url('public/757457.jpg');background-size:cover;background-position:center;background-attachment:scroll;display:flex;align-items:center;justify-content:center}
+.fb-inner{text-align:center;width:80%;max-width:700px}
+.fb-h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(32px,5vw,58px);color:#fff;text-transform:uppercase;line-height:1.05;margin-bottom:16px}
+.fb-sub{font-size:17px;color:rgba(255,255,255,.75);margin-bottom:32px}
+.skill-bars{max-width:600px;margin:0 auto}
+.skill-wrap{margin-bottom:18px;text-align:left}
+.skill-row{display:flex;justify-content:space-between;margin-bottom:8px}
+.skill-lbl,.skill-pct{font-weight:600;font-size:13px;color:#fff}
+.skill-bg{background:#333;height:8px;width:100%}
+.skill-fill{height:8px;background:var(--red);width:0;transition:width 1.2s ease}
+
+/* TESTIMONIALS */
+.testi-section{background:#fff;padding:100px 0}
+.testi-grid{display:grid;grid-template-columns:40fr 60fr;align-items:stretch}
+.testi-photos-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.testi-photos-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.testi-right{padding:64px 52px;background:#fff}
+.testi-h2{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(28px,4vw,52px);text-transform:uppercase;color:var(--navy);line-height:1.1;margin-bottom:12px}
+.testi-intro{font-size:14px;color:var(--muted);margin-bottom:28px}
+.review-card{border:1px solid var(--bl);border-left:4px solid var(--red);padding:32px;position:relative;overflow:hidden;transition:opacity .3s}
+.review-bigquote{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:72px;color:var(--red);opacity:.12;position:absolute;top:4px;right:16px;line-height:1;pointer-events:none}
+.review-text{font-size:16px;color:var(--navy);font-style:italic;line-height:1.85;margin-bottom:24px}
+.review-foot{display:flex;align-items:center;gap:16px}
+.quote-box{width:28px;height:28px;background:var(--red);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:700;flex-shrink:0}
+.reviewer-name{font-weight:700;font-size:15px;color:var(--navy)}
+.reviewer-src{font-size:13px;color:var(--muted)}
+.review-nav{display:flex;align-items:center;gap:12px;margin-top:20px}
+.rev-arrow{background:none;border:none;color:var(--red);font-size:20px;font-family:'Barlow',sans-serif;font-weight:700;cursor:pointer;padding:4px 10px;transition:transform .2s}
+.rev-arrow:hover{transform:scale(1.2)}
+.rev-dots{display:flex;gap:8px}
+.rev-dot{width:10px;height:10px;border-radius:50%;background:#DDD;cursor:pointer;transition:background .2s}
+.rev-dot.active{background:var(--red)}
+
+/* CTA BANNER */
+.cta-banner{display:grid;grid-template-columns:1fr 1fr}
+.cta-photo{min-height:400px;background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('public/2026-05-10.jpg');background-size:cover;background-position:center;background-attachment:scroll}
+.cta-panel{background:var(--red);padding:64px 52px;display:flex;flex-direction:column;justify-content:center}
+.cta-hazard{height:6px;background:repeating-linear-gradient(45deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 10px,transparent 10px,transparent 20px);margin-bottom:28px}
+.cta-h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(24px,3.5vw,40px);text-transform:uppercase;color:#fff;line-height:1.1;margin-bottom:16px}
+.cta-body{font-size:15px;color:rgba(255,255,255,.85);line-height:1.8;margin-bottom:20px}
+
+/* CONTACT */
+.contact-section{background:var(--black);padding:100px 0}
+.contact-top{display:flex;gap:16px;margin-bottom:56px}
+.cinfo-card{flex:1;background:#1A1A1A;border:1px solid var(--bd);padding:28px 32px;display:flex;align-items:center;gap:20px}
+.cinfo-icon{width:52px;height:52px;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cinfo-label{font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:4px}
+.cinfo-title{font-weight:700;font-size:17px;color:#fff}
+.cinfo-phone{font-weight:700;font-size:22px;color:var(--red)}
+.contact-grid{display:grid;grid-template-columns:48fr 52fr;gap:56px}
+.contact-h2{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(28px,4vw,52px);text-transform:uppercase;color:#fff;line-height:1.1;margin-bottom:12px}
+.contact-rule{width:48px;height:3px;background:var(--red);margin:12px 0 20px}
+.contact-body{font-size:15px;color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:28px}
+.social-row{display:flex;gap:10px;margin-top:28px}
+.soc-btn{width:40px;height:40px;background:#1A1A1A;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;transition:background .2s}
+.soc-btn:hover{background:var(--red)}
+.cf-wrap{background:#fff;padding:40px;border-top:4px solid var(--red)}
+.cf-heading{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--navy);margin-bottom:24px}
+.cf-field{background:#F5F5F5;border:1px solid var(--bl);padding:13px 16px;border-radius:0;width:100%;font-family:'Barlow',sans-serif;font-size:14px;color:#111;margin-bottom:12px;display:block;outline:none;transition:border-color .2s}
+.cf-field:focus{border-color:var(--red)}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.cf-row .cf-field{margin-bottom:0}
+textarea.cf-field{height:90px;resize:vertical}
+.cf-submit{background:var(--red);color:#fff;font-family:'Barlow',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;width:100%;padding:16px;border:none;border-radius:0;cursor:pointer;transition:background .2s}
+.cf-submit:hover{background:var(--red-dark)}
+
+/* FOOTER */
+footer{background:var(--black);padding:64px 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.6fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--bd)}
+.footer-desc{font-size:13px;color:rgba(255,255,255,.45);max-width:220px;line-height:1.7;margin:12px 0 20px}
+.footer-col-title{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.35);padding-bottom:12px;border-bottom:1px solid var(--bd);margin-bottom:16px}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:10px}
+.footer-links a{font-size:14px;color:rgba(255,255,255,.6);transition:color .2s}
+.footer-links a:hover{color:var(--red)}
+.footer-links a::before{content:'▸ ';color:var(--red)}
+.f-phone{font-weight:700;font-size:16px;color:var(--red);display:block;margin-bottom:6px}
+.f-line{font-size:14px;color:rgba(255,255,255,.6);display:block;margin-bottom:6px}
+.footer-bottom{border-top:1px solid #1A1A1A;padding:18px 0;display:flex;justify-content:space-between;align-items:center}
+.f-copy{font-size:12px;color:rgba(255,255,255,.32)}
+.f-social{display:flex;gap:10px;margin-top:16px}
+.f-soc{width:36px;height:36px;background:#1A1A1A;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;transition:background .2s}
+.f-soc:hover{background:var(--red)}
+
+/* WHATSAPP */
+.wa-btn{position:fixed;bottom:24px;right:24px;z-index:9998;width:56px;height:56px;border-radius:50%;background:#25D366;box-shadow:0 4px 20px rgba(37,211,102,.3);display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s}
+.wa-btn:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(37,211,102,.45)}
+
+/* RESPONSIVE */
+@media(max-width:1199px){
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .about-photo{aspect-ratio:16/9}
+  .testi-grid{grid-template-columns:1fr}
+  .testi-photos-grid{min-height:280px}
+  .cta-banner{grid-template-columns:1fr}
+  .cta-photo{min-height:300px}
+  .tab-panel.active{grid-template-columns:1fr}
+  .tab-photo{height:280px}
+  .values-header{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+}
+@media(max-width:767px){
+  nav{position:fixed !important;top:0 !important;left:0 !important;width:100% !important;z-index:9999 !important}
+  .container{padding:0 20px}
+  .nav-inner{display:flex;justify-content:flex-end;align-items:center;position:relative;min-height:70px;padding:0 20px}
+  .logo-wrap{position:absolute;left:50%;transform:translateX(-50%)}
+  .nav-left-links{display:none !important}
+  .nav-right-group{display:none !important}
+  .nav-cta{display:none !important}
+  #ham-btn{display:flex !important}
+  .hero{min-height:auto;padding-top:70px}
+  .hero-bg{grid-template-columns:1fr}
+  .hero-bg-right{display:none}
+  .hero-container{padding:80px 20px 60px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-bars{display:none}
+  .scroll-chev{display:none}
+  .about-section{padding:60px 0}
+  .features-grid{grid-template-columns:1fr 1fr}
+  .feat-card:nth-child(even){border-right:none}
+  .feat-card{border-bottom:1px solid var(--bd)}
+  .stats-strip{padding:60px 0}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat-item{border-right:none;border-bottom:1px solid var(--bd)}
+  .stat-item:nth-child(odd){border-right:1px solid var(--bd)}
+  .stat-item:last-child{border-bottom:none}
+  .services-section{padding:60px 0}
+  .values-section{padding:60px 0}
+  .values-grid{grid-template-columns:1fr}
+  .projects-section{padding:60px 0}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .fb-section{background-attachment:scroll;padding:60px 20px}
+  .fb-inner{width:100%}
+  .testi-section{padding:60px 0}
+  .testi-grid{grid-template-columns:1fr}
+  .testi-photos-grid{min-height:unset}
+  .contact-section{padding:60px 0}
+  .contact-top{flex-direction:column}
+  .contact-grid{grid-template-columns:1fr;gap:32px}
+  .footer-grid{grid-template-columns:1fr;gap:24px}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+  .tab-bullets{grid-template-columns:1fr}
+  .cf-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <ul class="nav-left-links">
+      <li><a href="#">HOME</a></li>
+      <li><a href="#services">SERVICES</a></li>
+    </ul>
+    <a href="#" class="logo-wrap">
+      <img src="public/logo.png" alt="Emaar Brick Work">
+    </a>
+    <div class="nav-right-group">
+      <ul class="nav-right-links">
+        <li><a href="#projects">PROJECTS</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+      </ul>
+    </div>
+    <a href="#contact" class="nav-cta">GET A QUOTE</a>
+    <button id="ham-btn" style="display:none;background:none;border:none;cursor:pointer;padding:10px;min-width:48px;min-height:48px;align-items:center;justify-content:center;">
+      <svg width="26" height="18" viewBox="0 0 26 18" fill="none"><rect y="0" width="26" height="3" rx="1" fill="#111111"/><rect y="7.5" width="26" height="3" rx="1" fill="#111111"/><rect y="15" width="26" height="3" rx="1" fill="#111111"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-left"></div>
+    <div class="hero-bg-right"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-container">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <span class="eyebrow">Building with Integrity and Excellence</span>
+        <h1 class="hero-h1">Built on Quality,<br>Made to Last.</h1>
+        <p class="hero-body">From brickwork and block work to extensions and new builds — Emaar deliver quality construction you can trust. Checkatrade 5-star rated and fully insured.</p>
+        <div class="hero-btns">
+          <a href="#services" class="btn btn-red"><span class="bt">View All Services</span><span class="ba">▸</span></a>
+          <a href="#contact" class="btn btn-outline"><span class="bt">Get in Touch</span><span class="ba">▸</span></a>
+        </div>
+      </div>
+      <div>
+        <div class="hero-form-card">
+          <h3 class="hf-heading">Get a Free Quote</h3>
+          <input type="text" class="hf-field" placeholder="Your Name">
+          <input type="tel" class="hf-field" placeholder="Phone Number">
+          <select class="hf-field">
+            <option value="" disabled selected>Select a Service</option>
+            <option>Brick Work</option>
+            <option>Block Work</option>
+            <option>Extension</option>
+            <option>New Build</option>
+            <option>Garden Wall</option>
+            <option>Repairs</option>
+            <option>Other</option>
+          </select>
+          <textarea class="hf-field" placeholder="Tell us about your project"></textarea>
+          <button class="hf-submit">Request a Quote</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bars"><div class="hero-bar"></div><div class="hero-bar"></div></div>
+  <a href="#features" class="scroll-chev">
+    <svg width="30" height="20" viewBox="0 0 30 20" fill="none"><path d="M2 2L15 16L28 2" stroke="rgba(255,255,255,.4)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</section>
+
+<!-- HAZARD -->
+<div class="hazard"></div>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M4 19l4-4 5 2 3-5 5 2 4-2" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19l3 5h4l3-3 4 3h4l3-5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17l3-8 4 2" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="feat-title">Building With Trust</h3>
+        <p class="feat-body">Quality brickwork delivered on time and on budget, every single project.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M15 3L4 8v9c0 6 4.7 11.6 11 13.1C22.3 28.6 27 23 27 17V8L15 3z" stroke="white" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 15l3.5 3.5L21 10" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="feat-title">Experience &amp; Quality</h3>
+        <p class="feat-body">Years of hands-on experience delivering precise, durable brickwork.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect x="6" y="4" width="18" height="23" rx="1.5" stroke="white" stroke-width="2.2"/><path d="M12 4v-1.5a3 3 0 016 0V4" stroke="white" stroke-width="2.2"/><path d="M10 15l2.5 2.5 6-6" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="10" y1="22" x2="20" y2="22" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="feat-title">Checkatrade Approved</h3>
+        <p class="feat-body">5-star rated on Checkatrade with verified reviews from real customers.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M23 5l-3 3-3-3 3-3a5 5 0 013 3z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M20 8L9 19l-3 5 5-3L22 10" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="22" r="1.5" fill="white"/></svg>
+        </div>
+        <h3 class="feat-title">Commitment to Quality</h3>
+        <p class="feat-body">Every job held to the highest standard from first brick to final finish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal-left">
+        <span class="eyebrow">About Emaar Brick Work</span>
+        <h2 class="about-title">More Than Bricklayers —<br>We Build With Pride.</h2>
+        <div class="about-rule"></div>
+        <p class="about-body">Emaar Brick Work has built a strong reputation for delivering exceptional brickwork across the area. From small repairs to full extensions and new builds, every job is completed with the same dedication to quality and craftsmanship.</p>
+        <ul class="check-items">
+          <li class="check-item"><div class="check-circle">✓</div><span class="check-text">Fully insured on every project</span></li>
+          <li class="check-item"><div class="check-circle">✓</div><span class="check-text">Free no-obligation quotations</span></li>
+          <li class="check-item"><div class="check-circle">✓</div><span class="check-text">Checkatrade 5-star rated</span></li>
+          <li class="check-item"><div class="check-circle">✓</div><span class="check-text">Expert craftsmanship on every job</span></li>
+        </ul>
+        <a href="#contact" class="btn btn-red"><span class="bt">More About Us</span><span class="ba">▸</span></a>
+      </div>
+      <div class="about-img-wrap reveal-right">
+        <img src="public/976846587464868846846.jpg" alt="Brickwork" class="about-photo">
+        <div class="about-badge">
+          <div class="badge-num">250+</div>
+          <div class="badge-sub">Projects Completed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HAZARD -->
+<div class="hazard"></div>
+
+<!-- STATS -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-above">Happy Customer</div>
+        <div class="stat-line"></div>
+        <div class="stat-num" data-target="96" data-suffix="%">96%</div>
+        <div class="stat-below">Satisfaction Rate</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-above">Completed Projects</div>
+        <div class="stat-line"></div>
+        <div class="stat-num" data-target="250" data-suffix="+">250+</div>
+        <div class="stat-below">Jobs Done</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-above">Years Experience</div>
+        <div class="stat-line"></div>
+        <div class="stat-num" data-target="10" data-suffix="+">10+</div>
+        <div class="stat-below">In The Trade</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-above">Checkatrade</div>
+        <div class="stat-line"></div>
+        <div class="stat-num" style="font-size:clamp(30px,3.5vw,42px)">★★★★★</div>
+        <div class="stat-below">5 Star Rated</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services-section">
+  <div class="container">
+    <div class="sec-header reveal">
+      <span class="eyebrow">Our Services</span>
+      <h2 class="sec-h2">What We Build,<br>We Build Right</h2>
+      <p class="sec-sub">From a single brick repair to a full new build — Emaar handle every job with care, precision and quality materials.</p>
+    </div>
+    <div class="tabs-nav">
+      <button class="tab-btn active" data-tab="0">Brick &amp; Block Work</button>
+      <button class="tab-btn" data-tab="1">Extensions &amp; New Builds</button>
+      <button class="tab-btn" data-tab="2">Repairs &amp; More</button>
+    </div>
+    <div class="tab-panel active" id="tab-0">
+      <img src="public/86079846877468.jpg" alt="Brick and Block Work" class="tab-photo">
+      <div class="tab-content">
+        <h3 class="tab-h3">Precision-Built Brickwork For Every Project</h3>
+        <p class="tab-body">We specialise in all types of brickwork and block work for residential and commercial projects. Every course is laid straight and every joint is consistent.</p>
+        <ul class="tab-bullets"><li>Brick Work</li><li>Block Work</li><li>Garden Walls</li><li>Boundary Walls</li><li>Pointing &amp; Repointing</li><li>Chimney Repairs</li></ul>
+        <a href="#contact" class="btn btn-red"><span class="bt">Service Detail</span><span class="ba">▸</span></a>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-1">
+      <img src="public/2026-05-10%201.jpg" alt="Extensions" class="tab-photo">
+      <div class="tab-content">
+        <h3 class="tab-h3">Quality Extensions &amp; New Builds</h3>
+        <p class="tab-body">From single-storey extensions to full new build projects, Emaar bring the same precision and quality to every structure they build.</p>
+        <ul class="tab-bullets"><li>Single Storey Extensions</li><li>Double Storey Extensions</li><li>New Build Projects</li><li>Outbuildings</li><li>Garage Builds</li><li>Porches</li></ul>
+        <a href="#contact" class="btn btn-red"><span class="bt">Service Detail</span><span class="ba">▸</span></a>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-2">
+      <img src="public/8645987608707.jpg" alt="Repairs" class="tab-photo">
+      <div class="tab-content">
+        <h3 class="tab-h3">Reliable Repairs &amp; Maintenance</h3>
+        <p class="tab-body">No job is too small. From a cracked wall to a full repoint, every repair is taken seriously and finished to a high standard.</p>
+        <ul class="tab-bullets"><li>Wall Repairs</li><li>Repointing</li><li>Brick Replacement</li><li>Damp Repairs</li><li>Garden Wall Repairs</li><li>General Maintenance</li></ul>
+        <a href="#contact" class="btn btn-red"><span class="bt">Service Detail</span><span class="ba">▸</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div class="container">
+    <div class="values-header">
+      <div class="reveal-left">
+        <span class="eyebrow">Why Choose Us</span>
+        <h2 class="values-h2">The Foundation Behind<br>Everything We Build</h2>
+      </div>
+      <div class="reveal-right">
+        <p class="values-body">Our values guide every decision — from the quality of materials we source to the way we treat every customer and every job site.</p>
+      </div>
+    </div>
+    <div class="values-grid">
+      <div class="val-box reveal"><div class="val-check">✓</div><p class="val-text">Unwavering Commitment to Superior Quality and Exceptional Precision.</p></div>
+      <div class="val-box reveal"><div class="val-check">✓</div><p class="val-text">Committed to Safety on Every Job Site, Every Day.</p></div>
+      <div class="val-box reveal"><div class="val-check">✓</div><p class="val-text">Delivering Excellence on Every Build, Every Time.</p></div>
+      <div class="val-box reveal"><div class="val-check">✓</div><p class="val-text">Built on Strong Client Relationships and Complete Trust.</p></div>
+      <div class="val-box reveal"><div class="val-check">✓</div><p class="val-text">Premium Quality Materials on Every Single Project.</p></div>
+      <div class="val-box reveal"><div class="val-check">✓</div><p class="val-text">Fully Insured and Checkatrade 5-Star Approved.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects-section">
+  <div class="container">
+    <div class="sec-header reveal">
+      <span class="eyebrow">Recent Work</span>
+      <h2 class="sec-h2">Featured Projects</h2>
+      <p class="sec-sub">A selection of completed brickwork and construction projects.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gal-item reveal"><img src="public/--89888-00778790.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal"><img src="public/-89-98--69657975795.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal"><img src="public/-890-659576846.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal"><img src="public/0-70454684.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal"><img src="public/078087078087.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal"><img src="public/078087087078.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal"><img src="public/087698468489.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal"><img src="public/0879087976595.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal"><img src="public/089-98-98-.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/08908908.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/0987-7-77-.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/1.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/2025-09-07.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">New Build</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/2025-09-072.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/2025-09-19.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Extension</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/2025-09-29.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">New Build</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/2026-01-04.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">New Build</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/2026-01-044234.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Extension</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/2026-05-10%201.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Extension</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/2026-05-10.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/3.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/333.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/4.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Porch Build</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/42432.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/4444.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/444446436436436.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/4636346436.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/4678885997.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/4684848486.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/46879080870087087.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">New Build</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/469469087-0-7987-.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/5.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Block Work</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/525545.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/534435.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/53535453.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/53723975908760806.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Garden Wall</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/537846539769769537597597.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/53879760860086.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/5435435345.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/543543543.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/5436636.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/54543.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/568484884.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/57437357537.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/58760870895.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Block Work</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/642666597979.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/6436346.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/6436346436.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/6436436436.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/6436436463.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/64643643643.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/696879879869.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/698759070.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/698957579.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/745745745745745747.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/757457.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/7796976967.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/8080697584684.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/8468469969.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/84697696797967.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/856865858.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/8599759446.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/86079846877468.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Block Work</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/8645987608707.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Garden Wall</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/8648698760-9-7.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/8658658568.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/86586586586858.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/86586589987.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/874955097.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/89708707659759.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/9-8-98--898-.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/907650745836586.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/945985784638.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/94689468465907606060.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/9543838864.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/9699769769699.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/9757875857.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/976846587464868846846.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/9769769.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/9769769967976969.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/98769775997595.jpg" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+      <div class="gal-item reveal extra-photo" style="display:none"><img src="public/8-760547894686348.png" alt="Project" loading="lazy"><div class="gal-overlay"><div class="gal-label">Brickwork Project</div><div class="gal-tag">Completed</div></div></div>
+    </div>
+    <div class="gallery-controls">
+      <button id="load-more-btn" class="btn-load-more">LOAD MORE ▸</button>
+      <button id="show-less-btn" class="btn-show-less" style="display:none">SHOW LESS</button>
+    </div>
+  </div>
+</section>
+
+<!-- FULL-BLEED SECTION -->
+<section class="fb-section">
+  <div class="fb-inner">
+    <h2 class="fb-h2">Built on Experience,<br>Proven Through Results.</h2>
+    <p class="fb-sub">We are proud to have built a reputation for quality brickwork across the area.</p>
+    <div class="skill-bars">
+      <div class="skill-wrap">
+        <div class="skill-row"><span class="skill-lbl">Brickwork &amp; Block Work</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bg"><div class="skill-fill" data-width="95"></div></div>
+      </div>
+      <div class="skill-wrap">
+        <div class="skill-row"><span class="skill-lbl">Extensions &amp; New Builds</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bg"><div class="skill-fill" data-width="88"></div></div>
+      </div>
+      <div class="skill-wrap">
+        <div class="skill-row"><span class="skill-lbl">Repairs &amp; Maintenance</span><span class="skill-pct">92%</span></div>
+        <div class="skill-bg"><div class="skill-fill" data-width="92"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section">
+  <div class="container" style="padding:0;max-width:1240px">
+    <div class="testi-grid">
+      <div class="testi-photos-grid reveal-left">
+        <img src="public/087698468489.jpg" alt="Project" loading="lazy">
+        <img src="public/53879760860086.jpg" alt="Project" loading="lazy">
+        <img src="public/-890-659576846.jpg" alt="Project" loading="lazy">
+        <img src="public/745745745745745747.jpg" alt="Project" loading="lazy">
+      </div>
+      <div class="testi-right reveal-right">
+        <span class="eyebrow">What Our Clients Say?</span>
+        <h2 class="testi-h2">Testimonials</h2>
+        <p class="testi-intro">Genuine feedback from real customers sharing their experience with Emaar Brick Work.</p>
+        <div class="review-card" id="review-card">
+          <div class="review-bigquote">"</div>
+          <p class="review-text" id="review-text">"Emaar did an outstanding job on our garden wall and driveway edging. The finish is excellent — they were tidy, punctual and very reasonably priced. Would highly recommend to anyone."</p>
+          <div class="review-foot">
+            <div class="quote-box">"</div>
+            <div>
+              <div class="reviewer-name" id="reviewer-name">John T.</div>
+              <div class="reviewer-src" id="reviewer-src">Checkatrade Review</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-nav">
+          <button class="rev-arrow" id="rev-prev">←</button>
+          <div class="rev-dots">
+            <div class="rev-dot active" data-i="0"></div>
+            <div class="rev-dot" data-i="1"></div>
+            <div class="rev-dot" data-i="2"></div>
+          </div>
+          <button class="rev-arrow" id="rev-next">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-photo"></div>
+  <div class="cta-panel">
+    <div class="cta-hazard"></div>
+    <h2 class="cta-h2">Don't Let Your Ideas Remain Just Plans — We're Here to Build Them.</h2>
+    <p class="cta-body">From the first brick to the final finish, Emaar turn your vision into something built to last. Get in touch today for a free quote.</p>
+    <div class="cta-hazard" style="margin-bottom:0;margin-top:4px"></div>
+    <a href="#contact" class="btn btn-white" style="margin-top:28px;align-self:flex-start"><span class="bt">Get a Quote Today</span><span class="ba">▸</span></a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="contact-top">
+      <div class="cinfo-card reveal">
+        <div class="cinfo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.7 2 6 4.7 6 8c0 5.3 6 12 6 12s6-6.7 6-12c0-3.3-2.7-6-6-6z" stroke="white" stroke-width="2"/><circle cx="12" cy="8" r="2.5" stroke="white" stroke-width="2"/></svg>
+        </div>
+        <div>
+          <div class="cinfo-label">Service Area</div>
+          <div class="cinfo-title">Greater London &amp; Surrounding Areas</div>
+        </div>
+      </div>
+      <div class="cinfo-card reveal">
+        <div class="cinfo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 2h4l2 5-2.5 1.5c1.2 2.4 3.1 4.3 5.5 5.5L15.5 12l5 2v4c0 1.1-.9 2-2 2C8.1 20 2 9.9 2 4c0-1.1.9-2 2-2z" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="cinfo-label">Call Us</div>
+          <a href="tel:07394044616" class="cinfo-phone">07394 044 616</a>
+        </div>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal-left">
+        <span class="eyebrow">Get in Touch</span>
+        <h2 class="contact-h2">Request a<br>Free Quote</h2>
+        <div class="contact-rule"></div>
+        <p class="contact-body">Contact us today for a free no-obligation quote. We cover all brickwork, block work, extensions, new builds and repairs across the area.</p>
+        <a href="#" class="btn btn-white"><span class="bt">Let's Build Together</span><span class="ba">▸</span></a>
+        <div class="social-row">
+          <a href="#" class="soc-btn" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11 2H9.5C8.1 2 7 3.1 7 4.5V6H5v3h2v7h3V9h2l.5-3H10V4.5c0-.3.2-.5.5-.5H12V2z" stroke="white" stroke-width="1.3" fill="none" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#" class="soc-btn" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="3" stroke="white" stroke-width="1.3"/><circle cx="8" cy="8" r="2.8" stroke="white" stroke-width="1.3"/><circle cx="11.5" cy="4.5" r=".8" fill="white"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="cf-wrap">
+          <p class="cf-heading">Request Your Services</p>
+          <input type="text" class="cf-field" placeholder="Full Name">
+          <div class="cf-row">
+            <input type="tel" class="cf-field" placeholder="Phone Number">
+            <select class="cf-field">
+              <option value="" disabled selected>Service Required</option>
+              <option>Brick Work</option>
+              <option>Block Work</option>
+              <option>Extension</option>
+              <option>New Build</option>
+              <option>Garden Wall</option>
+              <option>Repairs</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <input type="text" class="cf-field" placeholder="Address / Postcode">
+          <textarea class="cf-field" placeholder="Tell us about your project"></textarea>
+          <button class="cf-submit">Send Enquiry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo-wrap" style="position:static;transform:none;width:58px;height:58px;box-shadow:none;border:2px solid #333">
+          <img src="public/logo.png" alt="Emaar Brick Work">
+        </a>
+        <p class="footer-desc">Quality brickwork and construction. Checkatrade 5-star rated. Fully insured.</p>
+        <div class="f-social">
+          <a href="#" class="f-soc" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11 2H9.5C8.1 2 7 3.1 7 4.5V6H5v3h2v7h3V9h2l.5-3H10V4.5c0-.3.2-.5.5-.5H12V2z" stroke="white" stroke-width="1.3" fill="none" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#" class="f-soc" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="3" stroke="white" stroke-width="1.3"/><circle cx="8" cy="8" r="2.8" stroke="white" stroke-width="1.3"/><circle cx="11.5" cy="4.5" r=".8" fill="white"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Quick Links</p>
+        <ul class="footer-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Our Services</p>
+        <ul class="footer-links">
+          <li><a href="#">Brick Work</a></li>
+          <li><a href="#">Block Work</a></li>
+          <li><a href="#">Extensions</a></li>
+          <li><a href="#">New Builds</a></li>
+          <li><a href="#">Garden Walls</a></li>
+          <li><a href="#">Repairs</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Contact</p>
+        <a href="tel:07394044616" class="f-phone">📞 07394 044 616</a>
+        <span class="f-line">📍 Greater London &amp; Surrounding Areas</span>
+        <span class="f-line">✓ Checkatrade 5-Star Rated</span>
+        <span class="f-line">✓ Fully Insured · Free Quotes</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="f-copy">&copy; 2025 Emaar Brick Work. All rights reserved.</span>
+      <span class="f-copy">Website by Focus Software</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/447394044616" class="wa-btn" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 2C7.4 2 2 7.4 2 14c0 2.1.6 4.1 1.6 5.8L2 26l6.4-1.6C10 25.4 12 26 14 26c6.6 0 12-5.4 12-12S20.6 2 14 2z" fill="white"/><path d="M19.5 16.9c-.3-.1-1.8-.9-2.1-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-1 1.2-.2.2-.3.2-.6.1-.9-.4-1.8-.9-2.5-1.6-.7-.7-1.2-1.5-1.3-1.8-.1-.3 0-.5.1-.6l.5-.5.3-.4.1-.3v-.4L11.5 9c-.2-.2-.3-.3-.6-.3-.2 0-.5 0-.7.3-.7.8-1.1 1.7-1.1 2.7 0 1.5.8 3 2.1 4.3 1.3 1.3 3.3 2.8 5.9 3.5 1.3.3 2.5.1 3.4-.5.7-.5 1.2-1.3 1.3-2.2.1-.3-.1-.6-.3-.9z" fill="#25D366"/></svg>
+</a>
+
+<!-- MOBILE MENU -->
+<div id="mob-menu" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#111;z-index:999999;flex-direction:column;align-items:center;justify-content:center;gap:4px;">
+  <button id="mob-close" style="position:absolute;top:20px;right:24px;background:none;border:none;color:white;font-size:36px;cursor:pointer;line-height:1;padding:8px;">✕</button>
+  <a href="#" onclick="closeMob()" style="color:white;font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:700;text-decoration:none;padding:14px 48px;text-transform:uppercase;width:100%;text-align:center;">Home</a>
+  <a href="#services" onclick="closeMob()" style="color:white;font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:700;text-decoration:none;padding:14px 48px;text-transform:uppercase;width:100%;text-align:center;">Services</a>
+  <a href="#about" onclick="closeMob()" style="color:white;font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:700;text-decoration:none;padding:14px 48px;text-transform:uppercase;width:100%;text-align:center;">About</a>
+  <a href="#projects" onclick="closeMob()" style="color:white;font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:700;text-decoration:none;padding:14px 48px;text-transform:uppercase;width:100%;text-align:center;">Projects</a>
+  <a href="#contact" onclick="closeMob()" style="color:white;font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:700;text-decoration:none;padding:14px 48px;text-transform:uppercase;width:100%;text-align:center;">Contact</a>
+  <a href="tel:07394044616" style="color:#C0392B;font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;text-decoration:none;margin-top:24px;">📞 07394 044 616</a>
+</div>
+
+<script>
+// Nav scroll shadow
+window.addEventListener('scroll',function(){
+  document.getElementById('main-nav').classList.toggle('scrolled',window.scrollY>40);
+});
+
+// Scroll reveal
+var revObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}});
+},{threshold:0.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(function(el){revObs.observe(el);});
+setTimeout(function(){document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(function(el){el.classList.add('visible');});},2500);
+
+// Services tabs
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var idx=btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+    document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+    btn.classList.add('active');
+    document.getElementById('tab-'+idx).classList.add('active');
+  });
+});
+
+// Testimonial slider
+var reviews=[
+  {text:'"Emaar did an outstanding job on our garden wall and driveway edging. The finish is excellent — they were tidy, punctual and very reasonably priced. Would highly recommend to anyone."',name:'John T.',src:'Checkatrade Review'},
+  {text:'"Called Emaar for an extension job and they were brilliant from start to finish. Great communication, clean work and a superb finish on the brickwork. Will definitely use again."',name:'Mark S.',src:'Checkatrade Review'},
+  {text:'"Used Emaar for repointing and a garden wall rebuild. Both jobs done to a very high standard. Professional, tidy and fair pricing. 5 stars without hesitation."',name:'Claire W.',src:'Checkatrade Review'}
+];
+var curRev=0;
+function showRev(idx){
+  var card=document.getElementById('review-card');
+  if(!card)return;
+  card.style.opacity='0';
+  setTimeout(function(){
+    curRev=idx;
+    document.getElementById('review-text').textContent=reviews[idx].text;
+    document.getElementById('reviewer-name').textContent=reviews[idx].name;
+    document.getElementById('reviewer-src').textContent=reviews[idx].src;
+    document.querySelectorAll('.rev-dot').forEach(function(d,i){d.classList.toggle('active',i===idx);});
+    card.style.opacity='1';
+  },300);
+}
+var rp=document.getElementById('rev-prev');var rn=document.getElementById('rev-next');
+if(rp)rp.addEventListener('click',function(){showRev((curRev-1+3)%3);});
+if(rn)rn.addEventListener('click',function(){showRev((curRev+1)%3);});
+document.querySelectorAll('.rev-dot').forEach(function(d,i){d.addEventListener('click',function(){showRev(i);});});
+
+// Stat counter
+var statsAnimated=false;
+var statsObs=new IntersectionObserver(function(entries){
+  if(entries[0].isIntersecting&&!statsAnimated){
+    statsAnimated=true;
+    document.querySelectorAll('[data-target]').forEach(function(el){
+      var target=parseInt(el.dataset.target);
+      var suffix=el.dataset.suffix||'';
+      var dur=1500,start=Date.now();
+      (function tick(){
+        var p=Math.min((Date.now()-start)/dur,1);
+        el.textContent=Math.floor(p*target)+suffix;
+        if(p<1)requestAnimationFrame(tick);
+      })();
+    });
+    statsObs.unobserve(entries[0].target);
+  }
+},{threshold:0.2});
+var ss=document.querySelector('.stats-strip');
+if(ss)statsObs.observe(ss);
+
+// Skill bars
+var skillObs=new IntersectionObserver(function(entries){
+  if(entries[0].isIntersecting){
+    entries[0].target.querySelectorAll('.skill-fill').forEach(function(b){b.style.width=b.dataset.width+'%';});
+    skillObs.unobserve(entries[0].target);
+  }
+},{threshold:0.3});
+var fbs=document.querySelector('.fb-section');
+if(fbs)skillObs.observe(fbs);
+
+// Gallery load more / show less
+var galExtra=Array.from(document.querySelectorAll('.extra-photo'));
+var galShown=0;
+var galBatch=6;
+var loadBtn=document.getElementById('load-more-btn');
+var lessBtn=document.getElementById('show-less-btn');
+if(loadBtn){
+  loadBtn.addEventListener('click',function(){
+    var toShow=galExtra.slice(galShown,galShown+galBatch);
+    toShow.forEach(function(el){el.style.display='';});
+    galShown+=toShow.length;
+    if(galShown>=galExtra.length){loadBtn.style.display='none';}
+    lessBtn.style.display='inline-block';
+  });
+}
+if(lessBtn){
+  lessBtn.addEventListener('click',function(){
+    galExtra.forEach(function(el){el.style.display='none';});
+    galShown=0;
+    if(loadBtn)loadBtn.style.display='inline-block';
+    lessBtn.style.display='none';
+    var ps=document.getElementById('projects');
+    if(ps)ps.scrollIntoView({behavior:'smooth'});
+  });
+}
+</script>
+
+<script>
+function closeMob(){var m=document.getElementById('mob-menu');if(m){m.style.display='none';document.body.style.overflow='';}}
+(function(){
+  var btn=document.getElementById('ham-btn');
+  var menu=document.getElementById('mob-menu');
+  var cls=document.getElementById('mob-close');
+  if(!btn||!menu)return;
+  btn.onclick=function(){menu.style.display='flex';document.body.style.overflow='hidden';};
+  if(cls)cls.onclick=closeMob;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMob();});
+})();
+</script>
+</body>
+</html>
